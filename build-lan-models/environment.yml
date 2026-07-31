@@ -1,0 +1,25 @@
+name: build-lan-models
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+
+  # core numerics
+  - numpy
+  - matplotlib
+
+  # notebook
+  - jupyterlab
+  - ipykernel
+  - ipywidgets
+
+  # utils
+  - tqdm
+  - pandas
+
+  - pip:
+      # PyTorch: CPU/MPS wheels (works on macOS Apple Silicon + Linux CPU).
+      # For NVIDIA CUDA 12.1 instead, use:
+      #   pip install torch --index-url https://download.pytorch.org/whl/cu121
+      - torch>=2.2
