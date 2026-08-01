@@ -9,7 +9,7 @@ following the "makemore" progression (bigram counts → MLP → deeper nets).
 | --- | --- |
 | `names.txt` | Training data. 32,032 first names, one per line, lowercase-able ASCII. |
 | `Solution.ipynb` | Working notebook. Currently empty. |
-| `environment.yml` | Conda environment definition. |
+| `environment.yml` | Conda environment definition (Python 3.13, PyTorch ≥ 2.6). |
 
 ## Setup
 
@@ -17,6 +17,11 @@ following the "makemore" progression (bigram counts → MLP → deeper nets).
 conda env create -f environment.yml
 conda activate build-lan-models
 ```
+
+The Python version is pinned to **3.13** so the environment doesn't drift between
+machines. PyTorch declares `requires_python >=3.10` and ships wheels through 3.14;
+3.13 has been fully supported (including `torch.compile`) since PyTorch 2.6, hence the
+`torch>=2.6` floor.
 
 Register the kernel so the notebook can select it:
 
@@ -35,10 +40,12 @@ jupyter lab Solution.ipynb
 `environment.yml` installs the default PyTorch wheel:
 
 - **macOS (Apple Silicon)** — MPS backend works out of the box.
-- **Linux/Windows + NVIDIA** — install the CUDA build instead:
+- **Linux/Windows + NVIDIA** — install the CUDA build instead. The right index URL
+  depends on your driver's CUDA version, so grab the exact command from
+  [pytorch.org/get-started/locally](https://pytorch.org/get-started/locally/):
 
   ```bash
-  pip install --force-reinstall torch --index-url https://download.pytorch.org/whl/cu121
+  pip install --force-reinstall torch --index-url https://download.pytorch.org/whl/cuXXX
   ```
 
 Pick the device at runtime:

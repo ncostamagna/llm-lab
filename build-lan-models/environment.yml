@@ -2,24 +2,36 @@ name: build-lan-models
 channels:
   - conda-forge
 dependencies:
-  - python=3.11
+  - python=3.13
   - pip
 
-  # core numerics
+  # --- core numerics -------------------------------------------------------
+  # numpy: mathematical calculations and manipulations on arrays, matrices, etc.
   - numpy
+  # matplotlib: plotting library for static, interactive and animated
+  # visualizations. Used via the `matplotlib.pyplot` interface.
   - matplotlib
 
-  # notebook
+  # --- notebook ------------------------------------------------------------
   - jupyterlab
   - ipykernel
   - ipywidgets
 
-  # utils
+  # --- utils ---------------------------------------------------------------
   - tqdm
   - pandas
 
   - pip:
-      # PyTorch: CPU/MPS wheels (works on macOS Apple Silicon + Linux CPU).
-      # For NVIDIA CUDA 12.1 instead, use:
-      #   pip install torch --index-url https://download.pytorch.org/whl/cu121
-      - torch>=2.2
+      # torch: main PyTorch library — tensor computation and building neural
+      # networks. Bundles the submodules used in Solution.ipynb:
+      #   torch.nn    — classes/functions for neural network layers and
+      #                 architectures.
+      #   torch.optim — optimization algorithms (SGD, Adam, ...).
+      #
+      # CPU/MPS wheels (works on macOS Apple Silicon + Linux CPU).
+      # >=2.6 is the first release with Python 3.13 support (incl. torch.compile).
+      # For NVIDIA CUDA, install the matching index instead — see README.
+      - torch>=2.6
+
+# Not listed above because they ship with CPython — no install needed:
+#   random — generating random numbers and performing random operations.
